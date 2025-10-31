@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useFormStatus } from 'react-dom';
 import { runOptimization } from '../actions';
 import { Button } from '@/components/ui/button';
 import {
@@ -16,7 +16,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useEffect } from 'react';
+import { useEffect, useActionState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { OptimizationResults } from './optimization-results';
 import { Loader2 } from 'lucide-react';
@@ -42,7 +42,7 @@ function SubmitButton() {
 
 export function OptimizationForm() {
   const { toast } = useToast();
-  const [state, formAction] = useFormState(runOptimization, {
+  const [state, formAction] = useActionState(runOptimization, {
     message: '',
   });
 
